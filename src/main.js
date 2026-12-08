@@ -153,7 +153,7 @@ function playIntro(overlay, delay = 0.3) {
   gsap.set(overlay, { opacity: 1, pointerEvents: "auto", display: "flex" });
   gsap.set(lines, { opacity: 0.22 });
 
-  const HOLD = 0.85; // seconds each line stays "active" before the next brightens
+  const HOLD = 1.5; // seconds each line stays "active" before the next brightens — slowed down so each line is actually readable before the next arrives
 
   const tl = gsap.timeline({ delay });
   introTimeline = tl;

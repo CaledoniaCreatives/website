@@ -62,7 +62,7 @@
   -->
   <script>
     (function () {
-      var FALLBACK_MS = 5000;
+      var FALLBACK_MS = 10000; // bumped alongside main.js's slower HOLD timing — real timeline now finishes at ~7.9s, this just catches a genuine JS failure
       window.setTimeout(function () {
         var el = document.getElementById("intro-overlay");
         if (!el) return;
@@ -269,6 +269,56 @@
         </div>
       </article>
 
+    </section>
+
+    <!--
+      CTA — short, direct close to the scroll sequence. Links to the
+      real Contact page rather than wiring a third Enquire trigger
+      (initEnquire() only looks up #enquire-trigger / #enquire-trigger-menu
+      by id, so a new trigger here would need its own JS wiring — a
+      plain link is simpler and the Contact page already has the real,
+      region-routed mailto addresses).
+    -->
+    <section class="page-section cta-section">
+      <span class="page-eyebrow">Ready to grow?</span>
+      <h2 class="cta-heading">Let's see if we're a fit.</h2>
+      <p class="cta-sub">Every engagement starts with a 14-day trial, so you see the work before committing to anything longer.</p>
+      <a class="cta-button" href="/contact.html">Get in touch</a>
+    </section>
+
+    <!--
+      FAQ — draft copy, not yet confirmed. Answers are drawn only from
+      what's already established elsewhere on the site (14-day trial,
+      bespoke pricing, call tracking from day one, built on top of
+      existing Facebook/Instagram marketing, the three named
+      specialisms, cost-per-qualified-lead reporting) — nothing new
+      invented here. Worth a pass from Ryan/Harley before treating it
+      as final.
+    -->
+    <section class="page-section faq-section">
+      <span class="page-eyebrow">Frequently asked</span>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3 class="faq-question">Do you only work with those three specialisms?</h3>
+          <p class="faq-answer">Right now, yes — basement waterproofing and foundation repair, whole-house standby generators, and premium residential windows and doors. That's where the current keyword and competitor knowledge is sharpest.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-question">Do you build landing pages too?</h3>
+          <p class="faq-answer">No. The work is the Google Ads account itself — campaign build, ongoing management, and call tracking. Landing pages are handled separately.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-question">We already run Facebook and Instagram ads — does this replace that?</h3>
+          <p class="faq-answer">No, it builds on it. Google Ads growth sits on top of the marketing you're already running, rather than replacing it.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-question">How is pricing worked out?</h3>
+          <p class="faq-answer">There's no fixed package — pricing and scope are worked out on a call once we understand what you need. Every engagement starts with a 14-day trial.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-question">How do you measure whether it's working?</h3>
+          <p class="faq-answer">Cost per qualified lead, not clicks or impressions. Call tracking is wired in from day one so you can see which calls are real leads.</p>
+        </div>
+      </div>
     </section>
 
   </main>

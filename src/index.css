@@ -711,6 +711,90 @@ html.lenis body {
 }
 
 /* ==========================================================================
+   HOMEPAGE CTA + FAQ
+   Sit after the pinned stack, in normal document flow — same obsidian
+   background/chalk text as the page's resting context-bg (no new
+   [data-theme] card involved, so this inherits :root's defaults).
+   Reuses .page-section's padding so the final section still clears
+   the fixed footer.
+   ========================================================================== */
+.cta-section {
+  text-align: center;
+  padding-top: clamp(3rem, 6vh, 5rem);
+  padding-bottom: clamp(3.5rem, 7vh, 5.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cta-section .page-eyebrow { text-align: center; }
+
+.cta-heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 2vw + 1.25rem, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.cta-sub {
+  margin-top: 1rem;
+  max-width: 32rem;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  opacity: 0.75;
+  line-height: 1.6;
+}
+
+.cta-button {
+  display: inline-block;
+  margin-top: 1.75rem;
+  padding: 0.85rem 2rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-color);
+  background-color: var(--accent-color);
+  border-radius: 2rem;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.cta-button:hover,
+.cta-button:focus-visible { opacity: 0.8; }
+
+.faq-section .page-eyebrow { margin-bottom: 1.25rem; }
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.faq-item {
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(249, 249, 247, 0.12);
+}
+
+.faq-list .faq-item:last-child { padding-bottom: 0; }
+
+.faq-question {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  margin-bottom: 0.6rem;
+}
+
+.faq-answer {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  opacity: 0.8;
+  max-width: 42rem;
+  margin: 0;
+}
+
+/* ==========================================================================
    WORK PAGE
    The grid is built and ready — .work-item is a real, usable card
    component (thumbnail, title, tag, blurb) — but no items are rendered
