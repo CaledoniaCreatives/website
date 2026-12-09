@@ -3,7 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact — CALEDONIA CREATIVES</title>
+  <title>Contact — Caledonia Creatives</title>
+  <meta name="description" content="Get in touch with Caledonia Creatives about Google Ads growth for your home improvement business." />
+  <link rel="canonical" href="https://caledoniacreatives.com/contact.html" />
+
+  <!-- Open Graph / Twitter — shared og-image.png, generated to match the
+       site's actual font/color tokens rather than a stock template. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Caledonia Creatives" />
+  <meta property="og:title" content="Contact — Caledonia Creatives" />
+  <meta property="og:description" content="Get in touch with Caledonia Creatives about Google Ads growth for your home improvement business." />
+  <meta property="og:url" content="https://caledoniacreatives.com/contact.html" />
+  <meta property="og:image" content="https://caledoniacreatives.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Contact — Caledonia Creatives" />
+  <meta name="twitter:description" content="Get in touch with Caledonia Creatives about Google Ads growth for your home improvement business." />
+  <meta name="twitter:image" content="https://caledoniacreatives.com/og-image.png" />
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -122,6 +142,68 @@
           <a class="contact-email" href="mailto:hreynolds@caledoniacreatives.com">hreynolds@caledoniacreatives.com</a>
         </div>
       </div>
+    </section>
+
+    <!--
+      REAL FORM — previously Contact/Enquire were mailto: links only.
+      That's a dead end for anyone without a configured desktop mail
+      client (very common), so this is a genuine inline form instead.
+      Netlify Forms: no backend needed — Netlify's build bot detects
+      this form from the static HTML (data-netlify="true" must be
+      present in what actually ships, not injected by JS) and starts
+      capturing submissions automatically once this deploys, visible
+      in the Netlify dashboard under Forms. bot-field is a honeypot
+      for spam, hidden from real visitors via CSS. main.js progressively
+      enhances this with a fetch-based submit (no page reload) but the
+      plain HTML POST still works if JS fails.
+    -->
+    <section class="page-section">
+      <span class="page-eyebrow">Or send a message</span>
+      <form
+        name="contact"
+        method="POST"
+        action="/contact.html"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        class="contact-form"
+        id="contact-form"
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="form-honeypot">
+          <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+        </p>
+
+        <div class="form-row">
+          <label class="form-label" for="form-name-input">Name</label>
+          <input class="form-input" type="text" id="form-name-input" name="name" required />
+        </div>
+
+        <div class="form-row">
+          <label class="form-label" for="form-email-input">Email</label>
+          <input class="form-input" type="email" id="form-email-input" name="email" required />
+        </div>
+
+        <div class="form-row">
+          <label class="form-label" for="form-phone-input">Phone <span class="form-optional">(optional)</span></label>
+          <input class="form-input" type="tel" id="form-phone-input" name="phone" />
+        </div>
+
+        <div class="form-row">
+          <label class="form-label" for="form-region-input">Region</label>
+          <select class="form-input" id="form-region-input" name="region">
+            <option value="us">US / Americas</option>
+            <option value="uk">UK / Europe</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label" for="form-message-input">Message</label>
+          <textarea class="form-input form-textarea" id="form-message-input" name="message" rows="5" required></textarea>
+        </div>
+
+        <button class="cta-button form-submit" type="submit">Send</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
     </section>
 
   </main>

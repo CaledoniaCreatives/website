@@ -112,6 +112,61 @@ function initCardStack() {
    gsap.quickSetter writes directly to the transform property with no
    tween/timeline object churn on every mousemove.
    ========================================================================== */
+/* ==========================================================================
+   LAZY-LOADED STACK VIDEOS
+   Previously every .card-video had `autoplay` and a real `src` baked
+   into the HTML, so all 6 clips (6.4MB total) started downloading and
+   decoding the moment the page loaded — including ones five screens
+   below the fold. Now each <source> only carries data-src, and this
+   IntersectionObserver is what actually sets .src and calls .play(),
+   only once a card is about to be on screen. rootMargin starts that
+   a little early so there's no visible blank beat when a card scrolls
+   into view. Leaving the viewport pauses (not unloads) the video —
+   saves battery/CPU without re-downloading on every scroll wobble.
+   Respects prefers-reduced-motion: the clip still loads (so the card
+   isn't just a flat color) but is never told to play, so it sits on
+   its first frame instead of looping.
+   ========================================================================== */
+function initLazyVideos() {
+  const videos = document.querySelectorAll(".card-video");
+  if (!videos.length) return;
+
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  const loadVideo = (video) => {
+    if (video.dataset.loaded) return;
+    const source = video.querySelector("source[data-src]");
+    if (!source) return;
+    source.src = source.dataset.src;
+    video.load();
+    video.dataset.loaded = "true";
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const video = entry.target;
+        if (entry.isIntersecting) {
+          loadVideo(video);
+          if (!prefersReducedMotion) {
+            // play() returns a promise that can reject if the browser
+            // blocks it — ignored on purpose; the card's flat theme
+            // color underneath is the fallback either way.
+            video.play().catch(() => {});
+          }
+        } else if (video.dataset.loaded) {
+          video.pause();
+        }
+      });
+    },
+    { rootMargin: "600px 0px", threshold: 0 }
+  );
+
+  videos.forEach((video) => observer.observe(video));
+}
+
 function initCursor() {
   const cursor = document.getElementById("cursor");
   if (!cursor) return;
@@ -145,6 +200,14 @@ function playIntro(overlay, delay = 0.3) {
   const lines = overlay.querySelectorAll(".intro-line");
 
   if (introTimeline) introTimeline.kill();
+
+  // A ~7.9s forced animated sequence with no skip control is exactly
+  // the kind of thing prefers-reduced-motion exists for. Dismiss it
+  // immediately instead of running the staged reveal.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    gsap.set(overlay, { opacity: 0, pointerEvents: "none", display: "none" });
+    return;
+  }
 
   // Reset to the pre-play state every time this runs (including a
   // replay, not just first load) — overlay visible, every line back
@@ -392,6 +455,58 @@ function initContactPage() {
   cards.forEach((card) => {
     card.classList.toggle("is-selected", card.dataset.region === region);
   });
+
+  // Same detected region pre-selects the form's dropdown, so it
+  // defaults to whoever's actually closer rather than an arbitrary
+  // first option — the visitor can still change it.
+  const regionSelect = document.getElementById("form-region-input");
+  if (regionSelect) regionSelect.value = region;
+}
+
+/* ==========================================================================
+   CONTACT FORM — progressive enhancement
+   The <form> in contact.html is a real, working Netlify Form on its
+   own (plain HTML POST, data-netlify="true") — this just upgrades
+   that into a no-reload submit with an inline success/error message,
+   for browsers that run JS (effectively all visitors, since the rest
+   of the site already requires it for the scroll/animation). If
+   fetch fails for any reason, the form's native POST still works.
+   ========================================================================== */
+function encodeFormData(form) {
+  const data = new FormData(form);
+  return Array.from(data.entries())
+    .map(
+      ([key, value]) =>
+        `${encodeURIComponent(key)}=${encodeURIComponent(value)}`
+    )
+    .join("&");
+}
+
+function initContactForm() {
+  const form = document.getElementById("contact-form");
+  const status = document.getElementById("form-status");
+  if (!form || !status) return;
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    status.textContent = "Sending…";
+
+    fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: encodeFormData(form),
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error(`Form submission failed: ${res.status}`);
+        form.hidden = true;
+        status.textContent =
+          "Thanks — that's sent. We'll get back to you shortly.";
+      })
+      .catch(() => {
+        status.textContent =
+          "Something went wrong sending that — please use one of the email addresses above instead.";
+      });
+  });
 }
 
 /* ==========================================================================
@@ -400,10 +515,12 @@ function initContactPage() {
 function init() {
   initIntroSequence();
   initCardStack();
+  initLazyVideos();
   initCursor();
   initMenu();
   initEnquire();
   initContactPage();
+  initContactForm();
   ScrollTrigger.refresh();
 }
 

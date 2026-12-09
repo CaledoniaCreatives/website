@@ -3,7 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CALEDONIA CREATIVES — Engine</title>
+  <title>Caledonia Creatives — Google Ads for Home Improvement Contractors</title>
+  <meta name="description" content="Google Ads growth for specialist home improvement contractors — basement waterproofing, standby generators, and premium windows & doors. Built on the marketing you already run." />
+  <link rel="canonical" href="https://caledoniacreatives.com/" />
+
+  <!-- Open Graph / Twitter — shared og-image.png, generated to match the
+       site's actual font/color tokens rather than a stock template. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Caledonia Creatives" />
+  <meta property="og:title" content="Caledonia Creatives — Google Ads for Home Improvement Contractors" />
+  <meta property="og:description" content="Google Ads growth for specialist home improvement contractors — basement waterproofing, standby generators, and premium windows & doors. Built on the marketing you already run." />
+  <meta property="og:url" content="https://caledoniacreatives.com/" />
+  <meta property="og:image" content="https://caledoniacreatives.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Caledonia Creatives — Google Ads for Home Improvement Contractors" />
+  <meta name="twitter:description" content="Google Ads growth for specialist home improvement contractors — basement waterproofing, standby generators, and premium windows & doors. Built on the marketing you already run." />
+  <meta name="twitter:image" content="https://caledoniacreatives.com/og-image.png" />
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
 
   <!-- Font pairing A, confirmed: Fraunces (display) / Inter (body) — both real Google Fonts. -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,6 +34,22 @@
   />
 
   <link rel="stylesheet" href="/src/index.css" />
+
+  <!--
+    Organization schema — only fields we actually know (name, url,
+    logo, description). No address/phone/founding-date invented just
+    to fill the schema out.
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Caledonia Creatives",
+    "url": "https://caledoniacreatives.com/",
+    "logo": "https://caledoniacreatives.com/og-image.png",
+    "description": "Google Ads growth for specialist home improvement contractors."
+  }
+  </script>
 </head>
 <body>
 
@@ -183,6 +219,15 @@
   <main id="main">
 
     <!--
+      Real page <h1> — the 7 .card-heading elements below used to each
+      be their own <h1> (one page, 7 H1s), which is a genuine SEO/
+      accessibility anti-pattern. They're now <h2>s; this sr-only
+      heading is the page's one actual H1, carrying the same summary
+      used in <title>/meta description.
+    -->
+    <h1 class="sr-only">Caledonia Creatives — Google Ads growth for home improvement contractors</h1>
+
+    <!--
       CARD STACK
       Primary scroll mechanic. Each .stack-card is pinned in place as
       the next card scrolls up over it; main.js scales/dims the
@@ -194,88 +239,88 @@
 
       <!-- 02-audit.mp4: real client-sourced footage (aerial shot of a home-improvement project under construction) — moved here so the opening card leads with it. -->
       <article class="stack-card" data-theme="dark" data-index="01">
-        <video class="card-video" autoplay loop muted playsinline poster="">
-          <source src="/video/02-audit.mp4" type="video/mp4" />
+        <video class="card-video" loop muted playsinline preload="none" aria-hidden="true" tabindex="-1">
+          <source data-src="/video/02-audit.mp4" type="video/mp4" />
         </video>
         <div class="card-overlay"></div>
         <span class="card-index card-index--left">01</span>
         <span class="card-index card-index--right">07</span>
         <div class="card-inner">
           <span class="card-eyebrow">Specialization</span>
-          <h1 class="card-heading">Built for home improvement contractors. <em>Not everyone.</em></h1>
+          <h2 class="card-heading">Built for home improvement contractors. <em>Not everyone.</em></h2>
           <p class="card-sub">We focus on specialist residential contractors — basement waterproofing and foundation repair, whole-house standby generators, premium residential windows and doors.</p>
         </div>
       </article>
 
       <!-- 01-specialization.mp4: the old office-stock footage that used to open the sequence — moved here now the construction clip leads instead. Still pre-repositioning stock, not yet re-shot. -->
       <article class="stack-card" data-theme="purple" data-index="02">
-        <video class="card-video" autoplay loop muted playsinline poster="">
-          <source src="/video/01-specialization.mp4" type="video/mp4" />
+        <video class="card-video" loop muted playsinline preload="none" aria-hidden="true" tabindex="-1">
+          <source data-src="/video/01-specialization.mp4" type="video/mp4" />
         </video>
         <div class="card-overlay"></div>
         <span class="card-index card-index--left">02</span>
         <span class="card-index card-index--right">07</span>
         <div class="card-inner">
           <span class="card-eyebrow">Account Audit &amp; Strategy</span>
-          <h1 class="card-heading">We know where your ad spend is going <em>before</em> we change anything.</h1>
+          <h2 class="card-heading">We know where your ad spend is going <em>before</em> we change anything.</h2>
           <p class="card-sub">A full review of your current campaigns, keywords, and competitor landscape — before a dollar moves.</p>
         </div>
       </article>
 
       <!-- 03-strategy.mp4: swapped in real footage (macro shot of a browser search button) — strong fit for "how homeowners actually search". -->
       <article class="stack-card" data-theme="dark" data-index="03">
-        <video class="card-video" autoplay loop muted playsinline poster="">
-          <source src="/video/03-strategy.mp4" type="video/mp4" />
+        <video class="card-video" loop muted playsinline preload="none" aria-hidden="true" tabindex="-1">
+          <source data-src="/video/03-strategy.mp4" type="video/mp4" />
         </video>
         <div class="card-overlay"></div>
         <span class="card-index card-index--left">03</span>
         <span class="card-index card-index--right">07</span>
         <div class="card-inner">
           <span class="card-eyebrow">Campaign Build &amp; Launch</span>
-          <h1 class="card-heading">Built around <em>how homeowners actually search</em>, not generic keywords.</h1>
+          <h2 class="card-heading">Built around <em>how homeowners actually search</em>, not generic keywords.</h2>
           <p class="card-sub">Keyword research, ad copy, and targeting built around high-intent, bottom-of-funnel searches.</p>
         </div>
       </article>
 
       <article class="stack-card" data-theme="purple" data-index="04">
-        <video class="card-video" autoplay loop muted playsinline poster="">
-          <source src="/video/04-production.mp4" type="video/mp4" />
+        <video class="card-video" loop muted playsinline preload="none" aria-hidden="true" tabindex="-1">
+          <source data-src="/video/04-production.mp4" type="video/mp4" />
         </video>
         <div class="card-overlay"></div>
         <span class="card-index card-index--left">04</span>
         <span class="card-index card-index--right">07</span>
         <div class="card-inner">
           <span class="card-eyebrow">Call Tracking &amp; Lead Qualification</span>
-          <h1 class="card-heading">You see <em>which calls are real leads</em>, not just which ads got clicks.</h1>
+          <h2 class="card-heading">You see <em>which calls are real leads</em>, not just which ads got clicks.</h2>
           <p class="card-sub">Every campaign wired with call tracking, so spend is judged by qualified leads, not clicks.</p>
         </div>
       </article>
 
       <!-- Weak content fit (generic code-editor footage, not ad-variant testing) — placeholder per client instruction, flagged for replacement. -->
       <article class="stack-card" data-theme="dark" data-index="05">
-        <video class="card-video" autoplay loop muted playsinline poster="">
-          <source src="/video/05-testing.mp4" type="video/mp4" />
+        <video class="card-video" loop muted playsinline preload="none" aria-hidden="true" tabindex="-1">
+          <source data-src="/video/05-testing.mp4" type="video/mp4" />
         </video>
         <div class="card-overlay"></div>
         <span class="card-index card-index--left">05</span>
         <span class="card-index card-index--right">07</span>
         <div class="card-inner">
           <span class="card-eyebrow">Continuous Optimization</span>
-          <h1 class="card-heading">Every campaign <em>gets sharper</em>, not just reported on.</h1>
+          <h2 class="card-heading">Every campaign <em>gets sharper</em>, not just reported on.</h2>
           <p class="card-sub">Bids, keywords, and ad copy refined on a regular cadence using real call and lead data.</p>
         </div>
       </article>
 
       <article class="stack-card" data-theme="purple" data-index="06">
-        <video class="card-video" autoplay loop muted playsinline poster="">
-          <source src="/video/06-optimisation.mp4" type="video/mp4" />
+        <video class="card-video" loop muted playsinline preload="none" aria-hidden="true" tabindex="-1">
+          <source data-src="/video/06-optimisation.mp4" type="video/mp4" />
         </video>
         <div class="card-overlay"></div>
         <span class="card-index card-index--left">06</span>
         <span class="card-index card-index--right">07</span>
         <div class="card-inner">
           <span class="card-eyebrow">Performance Reporting</span>
-          <h1 class="card-heading">You see <em>cost per qualified lead</em>, not vanity metrics.</h1>
+          <h2 class="card-heading">You see <em>cost per qualified lead</em>, not vanity metrics.</h2>
           <p class="card-sub">Reporting built around the number that matters — what a real lead actually costs.</p>
         </div>
       </article>
@@ -294,7 +339,7 @@
         <span class="card-index card-index--right">07</span>
         <div class="card-inner">
           <span class="card-eyebrow">Ready to grow?</span>
-          <h1 class="card-heading">Let's see if we're <em>a fit</em>.</h1>
+          <h2 class="card-heading">Let's see if we're <em>a fit</em>.</h2>
           <p class="card-sub">If you're not profitable after the first month, the second month is free.</p>
           <a class="cta-button" href="/contact.html">Get in touch</a>
         </div>

@@ -51,6 +51,26 @@ body {
 }
 
 /* ==========================================================================
+   FOCUS VISIBILITY — global
+   The browser's own default focus ring was computing to an
+   effectively-black outline color on this site's near-black
+   backgrounds (confirmed: rgb(16,16,16) outline on a #111 bg) — not
+   just unstyled, genuinely invisible to a keyboard user. This forces
+   a Chalk outline, high-contrast against every theme on the site
+   (dark, purple, and the plain obsidian context-bg alike), on every
+   interactive element. Per-component :focus-visible rules below
+   (.nav-link, .cta-button, etc.) add their own extra cue on top of
+   this, not instead of it.
+   ========================================================================== */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ==========================================================================
    LENIS — required boilerplate overrides
    ========================================================================== */
 html.lenis,
@@ -301,6 +321,84 @@ html.lenis body {
 }
 
 .contact-email:hover { opacity: 1; }
+
+/* ==========================================================================
+   CONTACT FORM
+   Real Netlify Form, not a mailto: link — see contact.html for the
+   markup/why, and initContactForm() in main.js for the no-reload
+   submit behavior. Styled to match the rest of the site's minimal,
+   two-tone palette rather than default browser form chrome.
+   ========================================================================== */
+.contact-form {
+  max-width: 32rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Honeypot field — exists for Netlify's spam filter, never shown to
+   a real visitor. display:none (rather than visually-hidden-but-
+   present) is deliberate here: a bot reading the DOM for "visible"
+   fields via computed style still shouldn't find a reason to fill it. */
+.form-honeypot { display: none; }
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-label {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.form-optional { opacity: 0.6; }
+
+.form-input {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--text-color);
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(249, 249, 247, 0.3);
+  padding: 0.6rem 0;
+  transition: border-color 0.2s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-bottom-color: var(--text-color);
+}
+
+.form-input::placeholder { color: rgba(249, 249, 247, 0.5); }
+
+/* Select/option backgrounds default to white in most browsers
+   regardless of the parent's styles — set explicitly so the
+   dropdown's own popup doesn't look like a foreign, unstyled control
+   against the rest of the obsidian/chalk page. */
+select.form-input {
+  background-color: var(--bg-color);
+}
+select.form-input option { background-color: var(--bg-color); }
+
+.form-textarea { resize: vertical; }
+
+.form-submit {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  border: none;
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+.form-status {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  opacity: 0.85;
+  min-height: 1.2em;
+}
 
 /* ==========================================================================
    MENU PANEL

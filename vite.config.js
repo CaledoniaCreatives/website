@@ -14,9 +14,10 @@ export default defineConfig({
   build: {
     target: "es2020",
     cssCodeSplit: false,
-    // Multi-page: index (homepage), about, services, contact, work, faq.
-    // Each is its own HTML entry sharing /src/main.js and
-    // /src/index.css.
+    // Multi-page: index (homepage), about, services, contact, work,
+    // faq, 404. Each is its own HTML entry sharing /src/main.js and
+    // /src/index.css. 404.html at the publish root is what Netlify
+    // serves for any unmatched path on the live site.
     rollupOptions: {
       input: {
         main: resolve(__dirname, "index.html"),
@@ -25,6 +26,7 @@ export default defineConfig({
         contact: resolve(__dirname, "contact.html"),
         work: resolve(__dirname, "work.html"),
         faq: resolve(__dirname, "faq.html"),
+        notFound: resolve(__dirname, "404.html"),
       },
     },
   },
