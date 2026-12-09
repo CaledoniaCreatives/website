@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ — CALEDONIA CREATIVES</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="/src/index.css" />
+</head>
+<body>
+
+  <!-- Custom cursor target. Positioned via gsap.quickSetter only. -->
+  <div id="cursor" aria-hidden="true"></div>
+
+  <!--
+    Same four-corner nav as the homepage. No intro overlay here — that
+    only plays on first load at "/". The brand mark is a real link
+    back to the homepage on inner pages.
+  -->
+  <header class="site-header">
+    <button class="nav-link" type="button" id="menu-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="menu-overlay">Menu</button>
+    <a class="nav-mark" href="/">CALEDONIA CREATIVES</a>
+    <a class="nav-link" href="#" id="enquire-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="enquire-popover">Enquire</a>
+  </header>
+
+  <div class="enquire-popover" id="enquire-popover" aria-hidden="true">
+    <button class="enquire-option" type="button" data-region="us" data-email="rmitchell@caledoniacreatives.com">
+      <span class="enquire-option-head">
+        <span class="enquire-name">Ryan</span>
+        <span class="enquire-match-tag">Your timezone</span>
+      </span>
+      <span class="enquire-title">Director, US</span>
+      <span class="enquire-tag">US / Americas</span>
+    </button>
+    <button class="enquire-option" type="button" data-region="uk" data-email="hreynolds@caledoniacreatives.com">
+      <span class="enquire-option-head">
+        <span class="enquire-name">Harley</span>
+        <span class="enquire-match-tag">Your timezone</span>
+      </span>
+      <span class="enquire-title">Director, Europe</span>
+      <span class="enquire-tag">UK / Europe</span>
+    </button>
+  </div>
+
+  <div class="menu-overlay" id="menu-overlay" aria-hidden="true">
+    <div class="menu-bar site-header">
+      <button class="nav-link" type="button" id="menu-close">Close</button>
+      <a class="nav-mark" href="/">CALEDONIA CREATIVES</a>
+      <a class="nav-link" href="#" id="enquire-trigger-menu" aria-haspopup="true" aria-expanded="false" aria-controls="enquire-popover">Enquire</a>
+    </div>
+
+    <nav class="menu-list" aria-label="Site sections">
+      <a class="menu-item" href="/about.html">
+        <span class="menu-item-thumb" aria-hidden="true"></span>
+        <span class="menu-item-label">About</span>
+        <span class="menu-item-index">01</span>
+      </a>
+      <a class="menu-item" href="/services.html">
+        <span class="menu-item-thumb" aria-hidden="true"></span>
+        <span class="menu-item-label">Services</span>
+        <span class="menu-item-index">02</span>
+      </a>
+      <a class="menu-item" href="/work.html">
+        <span class="menu-item-thumb" aria-hidden="true"></span>
+        <span class="menu-item-label">Work</span>
+        <span class="menu-item-index">03</span>
+      </a>
+      <a class="menu-item" href="/contact.html">
+        <span class="menu-item-thumb" aria-hidden="true"></span>
+        <span class="menu-item-label">Contact</span>
+        <span class="menu-item-index">04</span>
+      </a>
+      <a class="menu-item" href="/faq.html">
+        <span class="menu-item-thumb" aria-hidden="true"></span>
+        <span class="menu-item-label">FAQ</span>
+        <span class="menu-item-index">05</span>
+      </a>
+    </nav>
+
+    <div class="menu-dot" id="menu-dot" aria-hidden="true"></div>
+  </div>
+
+  <main class="page-main">
+
+    <section class="page-hero">
+      <span class="page-eyebrow">FAQ</span>
+      <h1 class="page-heading">Questions, answered.</h1>
+      <p class="page-sub">The things people tend to ask before getting in touch. Don't see yours — <a href="/contact.html">just ask</a>.</p>
+    </section>
+
+    <!--
+      Draft copy, not yet confirmed. Answers are drawn only from what's
+      already established elsewhere on the site (14-day trial, bespoke
+      pricing, call tracking from day one, built on top of existing
+      Facebook/Instagram marketing, the three named specialisms,
+      cost-per-qualified-lead reporting) — nothing new invented here.
+      Worth a pass from Ryan/Harley before treating it as final.
+    -->
+    <section class="page-section faq-section">
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3 class="faq-question">Do you only work with those three specialisms?</h3>
+          <p class="faq-answer">Right now, yes — basement waterproofing and foundation repair, whole-house standby generators, and premium residential windows and doors. That's where the current keyword and competitor knowledge is sharpest.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-question">Do you build landing pages too?</h3>
+          <p class="faq-answer">No. The work is the Google Ads account itself — campaign build, ongoing management, and call tracking. Landing pages are handled separately.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-question">We already run Facebook and Instagram ads — does this replace that?</h3>
+          <p class="faq-answer">No, it builds on it. Google Ads growth sits on top of the marketing you're already running, rather than replacing it.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-question">How is pricing worked out?</h3>
+          <p class="faq-answer">There's no fixed package — pricing and scope are worked out on a call once we understand what you need. Every engagement starts with a 14-day trial.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-question">How do you measure whether it's working?</h3>
+          <p class="faq-answer">Cost per qualified lead, not clicks or impressions. Call tracking is wired in from day one so you can see which calls are real leads.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <a class="nav-link" href="#">Instagram</a>
+    <a class="nav-link footer-faq" href="/faq.html">FAQ</a>
+    <a class="nav-link" href="/contact.html">Contact</a>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

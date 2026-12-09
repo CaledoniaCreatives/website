@@ -168,6 +168,11 @@
         <span class="menu-item-label">Contact</span>
         <span class="menu-item-index">04</span>
       </a>
+      <a class="menu-item" href="/faq.html">
+        <span class="menu-item-thumb" aria-hidden="true"></span>
+        <span class="menu-item-label">FAQ</span>
+        <span class="menu-item-index">05</span>
+      </a>
     </nav>
 
     <!-- Follows whichever row is hovered. Imperial Tyrian, not the
@@ -193,7 +198,7 @@
         </video>
         <div class="card-overlay"></div>
         <span class="card-index card-index--left">01</span>
-        <span class="card-index card-index--right">06</span>
+        <span class="card-index card-index--right">07</span>
         <div class="card-inner">
           <span class="card-eyebrow">Specialization</span>
           <h1 class="card-heading">Built for home improvement contractors. <em>Not everyone.</em></h1>
@@ -201,10 +206,14 @@
         </div>
       </article>
 
-      <!-- No matching footage sourced yet for this pillar — flat theme color, no video, until client-sourced clip arrives. -->
+      <!-- 02-audit.mp4: real client-sourced footage (aerial shot of a home-improvement project under construction), replacing the earlier flat-color placeholder. -->
       <article class="stack-card" data-theme="purple" data-index="02">
+        <video class="card-video" autoplay loop muted playsinline poster="">
+          <source src="/video/02-audit.mp4" type="video/mp4" />
+        </video>
+        <div class="card-overlay"></div>
         <span class="card-index card-index--left">02</span>
-        <span class="card-index card-index--right">06</span>
+        <span class="card-index card-index--right">07</span>
         <div class="card-inner">
           <span class="card-eyebrow">Account Audit &amp; Strategy</span>
           <h1 class="card-heading">We know where your ad spend is going <em>before</em> we change anything.</h1>
@@ -212,13 +221,14 @@
         </div>
       </article>
 
+      <!-- 03-strategy.mp4: swapped in real footage (macro shot of a browser search button) — strong fit for "how homeowners actually search". -->
       <article class="stack-card" data-theme="dark" data-index="03">
         <video class="card-video" autoplay loop muted playsinline poster="">
           <source src="/video/03-strategy.mp4" type="video/mp4" />
         </video>
         <div class="card-overlay"></div>
         <span class="card-index card-index--left">03</span>
-        <span class="card-index card-index--right">06</span>
+        <span class="card-index card-index--right">07</span>
         <div class="card-inner">
           <span class="card-eyebrow">Campaign Build &amp; Launch</span>
           <h1 class="card-heading">Built around <em>how homeowners actually search</em>, not generic keywords.</h1>
@@ -232,7 +242,7 @@
         </video>
         <div class="card-overlay"></div>
         <span class="card-index card-index--left">04</span>
-        <span class="card-index card-index--right">06</span>
+        <span class="card-index card-index--right">07</span>
         <div class="card-inner">
           <span class="card-eyebrow">Call Tracking &amp; Lead Qualification</span>
           <h1 class="card-heading">You see <em>which calls are real leads</em>, not just which ads got clicks.</h1>
@@ -247,7 +257,7 @@
         </video>
         <div class="card-overlay"></div>
         <span class="card-index card-index--left">05</span>
-        <span class="card-index card-index--right">06</span>
+        <span class="card-index card-index--right">07</span>
         <div class="card-inner">
           <span class="card-eyebrow">Continuous Optimization</span>
           <h1 class="card-heading">Every campaign <em>gets sharper</em>, not just reported on.</h1>
@@ -261,7 +271,7 @@
         </video>
         <div class="card-overlay"></div>
         <span class="card-index card-index--left">06</span>
-        <span class="card-index card-index--right">06</span>
+        <span class="card-index card-index--right">07</span>
         <div class="card-inner">
           <span class="card-eyebrow">Performance Reporting</span>
           <h1 class="card-heading">You see <em>cost per qualified lead</em>, not vanity metrics.</h1>
@@ -269,56 +279,26 @@
         </div>
       </article>
 
-    </section>
+      <!--
+        CTA card — the stack's 7th and final slide, so it closes the
+        scroll sequence the same way every other pillar does, rather
+        than sitting below it as a separate static section. No footage
+        sourced for this one — flat theme color, like 02 was before
+        real video replaced it. Links to the real Contact page rather
+        than wiring a third Enquire trigger (initEnquire() only looks
+        up #enquire-trigger / #enquire-trigger-menu by id).
+      -->
+      <article class="stack-card" data-theme="dark" data-index="07">
+        <span class="card-index card-index--left">07</span>
+        <span class="card-index card-index--right">07</span>
+        <div class="card-inner">
+          <span class="card-eyebrow">Ready to grow?</span>
+          <h1 class="card-heading">Let's see if we're <em>a fit</em>.</h1>
+          <p class="card-sub">Every engagement starts with a 14-day trial, so you see the work before committing to anything longer.</p>
+          <a class="cta-button" href="/contact.html">Get in touch</a>
+        </div>
+      </article>
 
-    <!--
-      CTA — short, direct close to the scroll sequence. Links to the
-      real Contact page rather than wiring a third Enquire trigger
-      (initEnquire() only looks up #enquire-trigger / #enquire-trigger-menu
-      by id, so a new trigger here would need its own JS wiring — a
-      plain link is simpler and the Contact page already has the real,
-      region-routed mailto addresses).
-    -->
-    <section class="page-section cta-section">
-      <span class="page-eyebrow">Ready to grow?</span>
-      <h2 class="cta-heading">Let's see if we're a fit.</h2>
-      <p class="cta-sub">Every engagement starts with a 14-day trial, so you see the work before committing to anything longer.</p>
-      <a class="cta-button" href="/contact.html">Get in touch</a>
-    </section>
-
-    <!--
-      FAQ — draft copy, not yet confirmed. Answers are drawn only from
-      what's already established elsewhere on the site (14-day trial,
-      bespoke pricing, call tracking from day one, built on top of
-      existing Facebook/Instagram marketing, the three named
-      specialisms, cost-per-qualified-lead reporting) — nothing new
-      invented here. Worth a pass from Ryan/Harley before treating it
-      as final.
-    -->
-    <section class="page-section faq-section">
-      <span class="page-eyebrow">Frequently asked</span>
-      <div class="faq-list">
-        <div class="faq-item">
-          <h3 class="faq-question">Do you only work with those three specialisms?</h3>
-          <p class="faq-answer">Right now, yes — basement waterproofing and foundation repair, whole-house standby generators, and premium residential windows and doors. That's where the current keyword and competitor knowledge is sharpest.</p>
-        </div>
-        <div class="faq-item">
-          <h3 class="faq-question">Do you build landing pages too?</h3>
-          <p class="faq-answer">No. The work is the Google Ads account itself — campaign build, ongoing management, and call tracking. Landing pages are handled separately.</p>
-        </div>
-        <div class="faq-item">
-          <h3 class="faq-question">We already run Facebook and Instagram ads — does this replace that?</h3>
-          <p class="faq-answer">No, it builds on it. Google Ads growth sits on top of the marketing you're already running, rather than replacing it.</p>
-        </div>
-        <div class="faq-item">
-          <h3 class="faq-question">How is pricing worked out?</h3>
-          <p class="faq-answer">There's no fixed package — pricing and scope are worked out on a call once we understand what you need. Every engagement starts with a 14-day trial.</p>
-        </div>
-        <div class="faq-item">
-          <h3 class="faq-question">How do you measure whether it's working?</h3>
-          <p class="faq-answer">Cost per qualified lead, not clicks or impressions. Call tracking is wired in from day one so you can see which calls are real leads.</p>
-        </div>
-      </div>
     </section>
 
   </main>
@@ -331,6 +311,7 @@
   -->
   <footer class="site-footer">
     <a class="nav-link" href="#">Instagram</a>
+    <a class="nav-link footer-faq" href="/faq.html">FAQ</a>
     <a class="nav-link" href="/contact.html">Contact</a>
   </footer>
 

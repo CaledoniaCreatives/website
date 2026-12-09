@@ -14,7 +14,7 @@ export default defineConfig({
   build: {
     target: "es2020",
     cssCodeSplit: false,
-    // Multi-page: index (homepage), about, services, contact, work.
+    // Multi-page: index (homepage), about, services, contact, work, faq.
     // Each is its own HTML entry sharing /src/main.js and
     // /src/index.css.
     rollupOptions: {
@@ -24,6 +24,7 @@ export default defineConfig({
         services: resolve(__dirname, "services.html"),
         contact: resolve(__dirname, "contact.html"),
         work: resolve(__dirname, "work.html"),
+        faq: resolve(__dirname, "faq.html"),
       },
     },
   },

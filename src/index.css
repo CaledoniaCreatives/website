@@ -129,6 +129,15 @@ html.lenis body {
   cursor: pointer;
 }
 
+/* FAQ link — same dead-center trick as .nav-mark above, so it sits
+   between Instagram and Contact in the footer bar regardless of
+   either link's width, rather than needing a 3-column grid. */
+.footer-faq {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
 /* Shared styling for all four corner nav elements — Menu / Enquire
    (header) and Instagram / Contact (footer). Real buttons/links, so
    they get a visible interactive state rather than just sitting as
@@ -711,41 +720,11 @@ html.lenis body {
 }
 
 /* ==========================================================================
-   HOMEPAGE CTA + FAQ
-   Sit after the pinned stack, in normal document flow — same obsidian
-   background/chalk text as the page's resting context-bg (no new
-   [data-theme] card involved, so this inherits :root's defaults).
-   Reuses .page-section's padding so the final section still clears
-   the fixed footer.
+   CTA BUTTON
+   Used inside the homepage's final stack-card (07) to close the
+   scroll sequence, and available for reuse anywhere else a direct
+   link to Contact is needed.
    ========================================================================== */
-.cta-section {
-  text-align: center;
-  padding-top: clamp(3rem, 6vh, 5rem);
-  padding-bottom: clamp(3.5rem, 7vh, 5.5rem);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.cta-section .page-eyebrow { text-align: center; }
-
-.cta-heading {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(2rem, 2vw + 1.25rem, 3.25rem);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-}
-
-.cta-sub {
-  margin-top: 1rem;
-  max-width: 32rem;
-  font-family: var(--font-body);
-  font-size: 1.05rem;
-  opacity: 0.75;
-  line-height: 1.6;
-}
-
 .cta-button {
   display: inline-block;
   margin-top: 1.75rem;
@@ -764,6 +743,11 @@ html.lenis body {
 .cta-button:hover,
 .cta-button:focus-visible { opacity: 0.8; }
 
+/* ==========================================================================
+   FAQ PAGE
+   Its own page now (/faq.html) rather than a homepage section, linked
+   from the footer's centered FAQ link and from the menu panel.
+   ========================================================================== */
 .faq-section .page-eyebrow { margin-bottom: 1.25rem; }
 
 .faq-list {
