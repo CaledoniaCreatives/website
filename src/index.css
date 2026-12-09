@@ -747,8 +747,6 @@ select.form-input option { background-color: var(--bg-color); }
 
 .page-section p:last-child { margin-bottom: 0; }
 
-.focus-section .page-eyebrow { margin-bottom: 1.25rem; }
-
 .focus-list {
   list-style: none;
   margin: 0 0 1.25rem;
