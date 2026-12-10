@@ -148,30 +148,28 @@
       REAL FORM — previously Contact/Enquire were mailto: links only.
       That's a dead end for anyone without a configured desktop mail
       client (very common), so this is a genuine inline form instead.
-      Netlify Forms: no backend needed — Netlify's build bot detects
-      this form from the static HTML (data-netlify="true" must be
-      present in what actually ships, not injected by JS) and starts
-      capturing submissions automatically once this deploys, visible
-      in the Netlify dashboard under Forms. bot-field is a honeypot
-      for spam, hidden from real visitors via CSS. main.js progressively
-      enhances this with a fetch-based submit (no page reload) but the
-      plain HTML POST still works if JS fails.
+
+      Web3Forms: host-agnostic form backend (not tied to Netlify), so
+      this keeps working no matter where the site is hosted. The form
+      posts straight to Web3Forms's endpoint — access_key is a public
+      identifier (safe to ship in client-side HTML, it's not a secret),
+      botcheck is Web3Forms's own honeypot field, hidden from real
+      visitors via inline style. main.js progressively enhances this
+      with a fetch-based JSON submit (no page reload), but the plain
+      HTML POST still works if JS fails, since the action URL points
+      directly at the real endpoint.
     -->
     <section class="page-section">
       <span class="page-eyebrow">Or send a message</span>
       <form
-        name="contact"
+        action="https://api.web3forms.com/submit"
         method="POST"
-        action="/contact.html"
-        data-netlify="true"
-        netlify-honeypot="bot-field"
         class="contact-form"
         id="contact-form"
       >
-        <input type="hidden" name="form-name" value="contact" />
-        <p class="form-honeypot">
-          <label>Don't fill this out if you're human: <input name="bot-field" /></label>
-        </p>
+        <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY" />
+        <input type="hidden" name="subject" value="New enquiry — Caledonia Creatives website" />
+        <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
 
         <div class="form-row">
           <label class="form-label" for="form-name-input">Name</label>

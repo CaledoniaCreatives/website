@@ -336,11 +336,12 @@ html.lenis body {
   gap: 1.25rem;
 }
 
-/* Honeypot field — exists for Netlify's spam filter, never shown to
-   a real visitor. display:none (rather than visually-hidden-but-
-   present) is deliberate here: a bot reading the DOM for "visible"
-   fields via computed style still shouldn't find a reason to fill it. */
-.form-honeypot { display: none; }
+/* .contact-form's own display:flex otherwise overrides the browser's
+   default [hidden] { display: none } rule, so setting form.hidden = true
+   on a successful submit (main.js) silently did nothing visually —
+   the form stayed on screen, just non-interactive underneath the
+   "Thanks — that's sent" message. Pre-existing bug, fixed here. */
+.contact-form[hidden] { display: none; }
 
 .form-row {
   display: flex;

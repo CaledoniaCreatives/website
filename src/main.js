@@ -472,16 +472,6 @@ function initContactPage() {
    of the site already requires it for the scroll/animation). If
    fetch fails for any reason, the form's native POST still works.
    ========================================================================== */
-function encodeFormData(form) {
-  const data = new FormData(form);
-  return Array.from(data.entries())
-    .map(
-      ([key, value]) =>
-        `${encodeURIComponent(key)}=${encodeURIComponent(value)}`
-    )
-    .join("&");
-}
-
 function initContactForm() {
   const form = document.getElementById("contact-form");
   const status = document.getElementById("form-status");
@@ -489,15 +479,23 @@ function initContactForm() {
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+
+    // Web3Forms's own honeypot — if a bot filled this in, just stop
+    // quietly rather than showing an error.
+    if (form.elements.botcheck && form.elements.botcheck.checked) return;
+
     status.textContent = "Sending…";
 
-    fetch("/", {
+    const payload = Object.fromEntries(new FormData(form).entries());
+
+    fetch(form.action, {
       method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: encodeFormData(form),
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload),
     })
-      .then((res) => {
-        if (!res.ok) throw new Error(`Form submission failed: ${res.status}`);
+      .then((res) => res.json().then((json) => ({ ok: res.ok, json })))
+      .then(({ ok, json }) => {
+        if (!ok || !json.success) throw new Error(json.message || "Form submission failed");
         form.hidden = true;
         status.textContent =
           "Thanks — that's sent. We'll get back to you shortly.";
