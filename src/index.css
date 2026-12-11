@@ -149,14 +149,16 @@ html.lenis body {
   cursor: pointer;
 }
 
-/* FAQ link — same dead-center trick as .nav-mark above, so it sits
-   between Instagram and Contact in the footer bar regardless of
-   either link's width, rather than needing a 3-column grid. */
-.footer-faq {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-}
+/* Footer links (Instagram / FAQ / Privacy / Contact) now rely on the
+   footer's own flex space-between to spread evenly — four items read
+   fine distributed across the bar. FAQ previously had a dead-center
+   absolute-position hack (same trick as .nav-mark) from when it was
+   the only item between Instagram and Contact; that's removed now
+   that Privacy sits in that middle span too — the two together were
+   both fighting for the exact same centered position and rendering
+   on top of each other. .footer-faq kept as a class hook (unstyled)
+   in case something needs to target the FAQ link specifically again. */
+.footer-faq {}
 
 /* Shared styling for all four corner nav elements — Menu / Enquire
    (header) and Instagram / Contact (footer). Real buttons/links, so
@@ -874,6 +876,84 @@ select.form-input option { background-color: var(--bg-color); }
   max-width: 42rem;
   margin: 0;
 }
+
+/* ==========================================================================
+   LEGAL PAGES (privacy policy, and any future terms page)
+   Long-form numbered-section copy. Reuses .page-hero/.page-section for
+   the shell, adds its own heading/list rules scoped to .legal-section
+   so FAQ and other pages are untouched. Deliberately plain — no cards,
+   no accent color — this is a document people skim and leave.
+   ========================================================================== */
+.legal-meta {
+  margin-top: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  opacity: 0.55;
+  line-height: 1.6;
+}
+
+.legal-section .page-eyebrow { margin-bottom: 1.25rem; }
+
+.legal-block {
+  padding: 1.75rem 0;
+  border-top: 1px solid rgba(249, 249, 247, 0.12);
+}
+
+.legal-block:first-of-type { padding-top: 0; border-top: none; }
+
+.legal-heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.3rem;
+  margin-bottom: 0.9rem;
+}
+
+.legal-block p {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  opacity: 0.8;
+  max-width: 42rem;
+  margin: 0 0 1rem;
+}
+
+.legal-block p:last-child { margin-bottom: 0; }
+
+.legal-block ul {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  max-width: 42rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.legal-block ul:last-child { margin-bottom: 0; }
+
+.legal-block li {
+  position: relative;
+  padding-left: 1.4rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  opacity: 0.8;
+}
+
+.legal-block li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+}
+
+.legal-block a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+
+.legal-block strong { font-weight: 600; }
 
 /* ==========================================================================
    WORK PAGE

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Caledonia Creatives</title>
+  <meta name="description" content="How Caledonia Creatives LTD collects, uses and protects personal information." />
+  <link rel="canonical" href="https://caledoniacreatives.com/privacy.html" />
+
+  <!-- Open Graph / Twitter — shared og-image.png, generated to match the
+       site's actual font/color tokens rather than a stock template. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Caledonia Creatives" />
+  <meta property="og:title" content="Privacy Policy — Caledonia Creatives" />
+  <meta property="og:description" content="How Caledonia Creatives LTD collects, uses and protects personal information." />
+  <meta property="og:url" content="https://caledoniacreatives.com/privacy.html" />
+  <meta property="og:image" content="https://caledoniacreatives.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Privacy Policy — Caledonia Creatives" />
+  <meta name="twitter:description" content="How Caledonia Creatives LTD collects, uses and protects personal information." />
+  <meta name="twitter:image" content="https://caledoniacreatives.com/og-image.png" />
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="/src/index.css" />
+</head>
+<body>
+
+  <!-- Custom cursor target. Positioned via gsap.quickSetter only. -->
+  <div id="cursor" aria-hidden="true"></div>
+
+  <!--
+    Same four-corner nav as the homepage. No intro overlay here — that
+    only plays on first load at "/". The brand mark is a real link
+    back to the homepage on inner pages.
+  -->
+  <header class="site-header">
+    <button class="nav-link" type="button" id="menu-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="menu-overlay">Menu</button>
+    <a class="nav-mark" href="/">CALEDONIA CREATIVES</a>
+    <a class="nav-link" href="#" id="enquire-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="enquire-popover">Enquire</a>
+  </header>
+
+  <div class="enquire-popover" id="enquire-popover" aria-hidden="true">
+    <button class="enquire-option" type="button" data-region="us" data-email="rmitchell@caledoniacreatives.com">
+      <span class="enquire-option-head">
+        <span class="enquire-name">Ryan</span>
+        <span class="enquire-match-tag">Your timezone</span>
+      </span>
+      <span class="enquire-title">Director, US</span>
+      <span class="enquire-tag">US / Americas</span>
+    </button>
+    <button class="enquire-option" type="button" data-region="uk" data-email="hreynolds@caledoniacreatives.com">
+      <span class="enquire-option-head">
+        <span class="enquire-name">Harley</span>
+        <span class="enquire-match-tag">Your timezone</span>
+      </span>
+      <span class="enquire-title">Director, Europe</span>
+      <span class="enquire-tag">UK / Europe</span>
+    </button>
+  </div>
+
+  <div class="menu-overlay" id="menu-overlay" aria-hidden="true">
+    <div class="menu-bar site-header">
+      <button class="nav-link" type="button" id="menu-close">Close</button>
+      <a class="nav-mark" href="/">CALEDONIA CREATIVES</a>
+      <a class="nav-link" href="#" id="enquire-trigger-menu" aria-haspopup="true" aria-expanded="false" aria-controls="enquire-popover">Enquire</a>
+    </div>
+
+    <!--
+      Privacy intentionally left out of the primary menu — it's a
+      footer-tier legal page (like FAQ's sibling but lower traffic
+      than any of these five), not a section someone browses to.
+    -->
+    <nav class="menu-list" aria-label="Site sections">
+      <a class="menu-item" href="/about.html">
+        <span class="menu-item-thumb" aria-hidden="true"></span>
+        <span class="menu-item-label">About</span>
+        <span class="menu-item-index">01</span>
+      </a>
+      <a class="menu-item" href="/services.html">
+        <span class="menu-item-thumb" aria-hidden="true"></span>
+        <span class="menu-item-label">Services</span>
+        <span class="menu-item-index">02</span>
+      </a>
+      <a class="menu-item" href="/work.html">
+        <span class="menu-item-thumb" aria-hidden="true"></span>
+        <span class="menu-item-label">Work</span>
+        <span class="menu-item-index">03</span>
+      </a>
+      <a class="menu-item" href="/contact.html">
+        <span class="menu-item-thumb" aria-hidden="true"></span>
+        <span class="menu-item-label">Contact</span>
+        <span class="menu-item-index">04</span>
+      </a>
+      <a class="menu-item" href="/faq.html">
+        <span class="menu-item-thumb" aria-hidden="true"></span>
+        <span class="menu-item-label">FAQ</span>
+        <span class="menu-item-index">05</span>
+      </a>
+    </nav>
+
+    <div class="menu-dot" id="menu-dot" aria-hidden="true"></div>
+  </div>
+
+  <main class="page-main">
+
+    <section class="page-hero">
+      <span class="page-eyebrow">Privacy</span>
+      <h1 class="page-heading">Privacy Policy.</h1>
+      <p class="page-sub">Caledonia Creatives LTD — how we collect, use and protect personal information.</p>
+      <p class="legal-meta">
+        Company number SC908800. Registered office: 21 Greenstone Terrace, Dundee, Scotland, DD2 4TU.<br />
+        Last updated: 11 December 2026.
+      </p>
+    </section>
+
+    <!--
+      Client-supplied legal text (Ryan), given close to verbatim —
+      converted from the supplied Markdown into this page's markup
+      without rewording any clause. Not drafted or completed by
+      Claude; flag any future edits to Ryan/Harley before publishing,
+      since this is legal content, not marketing copy.
+    -->
+    <section class="page-section legal-section">
+
+      <div class="legal-block">
+        <h2 class="legal-heading">1. Who we are</h2>
+        <p>Caledonia Creatives LTD ("we", "us" or "our") is a UK-registered limited company providing digital advertising and marketing services, including Google Ads management and lead generation for home improvement businesses.</p>
+        <p>We are the data controller for personal information we collect and use for our own business activities, including website enquiries, prospect research and marketing.</p>
+        <p>You can contact us at <a href="mailto:rmitchell@caledoniacreatives.com">rmitchell@caledoniacreatives.com</a>.</p>
+      </div>
+
+      <div class="legal-block">
+        <h2 class="legal-heading">2. Information we collect</h2>
+        <p>Depending on how you interact with us, we may collect:</p>
+        <p><strong>Website enquiries</strong></p>
+        <ul>
+          <li>Name.</li>
+          <li>Email address.</li>
+          <li>Telephone number, if provided.</li>
+          <li>Business location or region.</li>
+          <li>Information included in your message.</li>
+        </ul>
+        <p><strong>Business prospecting</strong></p>
+        <ul>
+          <li>Business names and website addresses.</li>
+          <li>Names and professional positions of business contacts.</li>
+          <li>Business email addresses and telephone numbers.</li>
+          <li>Publicly available company information.</li>
+          <li>Information about a company's services and advertising activities.</li>
+          <li>Records of communications and marketing preferences.</li>
+        </ul>
+        <p><strong>Existing clients</strong></p>
+        <ul>
+          <li>Contact and business information.</li>
+          <li>Contract and billing information.</li>
+          <li>Information required to provide advertising and marketing services.</li>
+          <li>Campaign performance and reporting information.</li>
+        </ul>
+        <p><strong>Website usage and security</strong></p>
+        <ul>
+          <li>Technical information necessary to operate and secure our website.</li>
+          <li>Information relating to website requests and security events, where processed by our hosting or security providers.</li>
+          <li>If analytics and advertising tracking are introduced, information about website visits, traffic sources, device and browser details, interactions and conversion events.</li>
+        </ul>
+        <p>We do not intentionally collect sensitive personal information for prospecting purposes.</p>
+      </div>
+
+      <div class="legal-block">
+        <h2 class="legal-heading">3. How we obtain personal information</h2>
+        <p>We may obtain information:</p>
+        <ul>
+          <li>Directly from you through our website, email or other communications.</li>
+          <li>From publicly accessible company websites and contact pages.</li>
+          <li>From Companies House and other public business registers.</li>
+          <li>From business directories and professional platforms.</li>
+          <li>Through business research and prospecting activities.</li>
+          <li>From third-party business research providers.</li>
+          <li>Through website analytics and advertising technologies, where implemented and permitted.</li>
+        </ul>
+        <p>Where we collect personal information from sources other than the individual concerned, we will provide the required privacy information within the applicable legal timeframe.</p>
+        <p>Where practical, we will identify the specific source of information in our prospect records.</p>
+      </div>
+
+      <div class="legal-block">
+        <h2 class="legal-heading">4. How we use personal information</h2>
+        <p>We may use personal information to:</p>
+        <ul>
+          <li>Identify businesses that may benefit from our advertising services.</li>
+          <li>Conduct relevant business-to-business prospect research.</li>
+          <li>Contact relevant business representatives about our services.</li>
+          <li>Respond to enquiries.</li>
+          <li>Manage client relationships and provide contracted services.</li>
+          <li>Manage billing, administration and business records.</li>
+          <li>Understand website usage and improve our website.</li>
+          <li>Measure the performance of advertising campaigns and website enquiries, where tracking technologies are implemented.</li>
+          <li>Maintain records of marketing preferences and objections.</li>
+          <li>Meet legal and regulatory obligations.</li>
+        </ul>
+      </div>
+
+      <div class="legal-block">
+        <h2 class="legal-heading">5. Our lawful bases for processing</h2>
+        <p>Where UK GDPR applies, we rely on the following lawful bases where appropriate.</p>
+        <p><strong>Legitimate interests</strong></p>
+        <p>We may process relevant business contact information to identify prospective clients, conduct proportionate business research and communicate relevant information about our services.</p>
+        <p>Before relying on legitimate interests, we consider our purpose, whether processing is necessary and whether our interests are balanced against the rights and freedoms of the individuals concerned.</p>
+        <p><strong>Contract</strong></p>
+        <p>We process information where necessary to enter into or perform a contract with a client.</p>
+        <p><strong>Legal obligation</strong></p>
+        <p>We may process information where necessary to comply with applicable legal requirements.</p>
+        <p><strong>Consent</strong></p>
+        <p>We rely on consent where required, including for non-essential cookies and similar tracking technologies.</p>
+      </div>
+
+      <div class="legal-block">
+        <h2 class="legal-heading">6. Direct marketing</h2>
+        <p>We may contact businesses and relevant business representatives about our advertising and marketing services.</p>
+        <p>We aim to ensure that our communications are relevant to the recipient's business activities.</p>
+        <p>We identify ourselves clearly and provide a straightforward way to opt out of further marketing.</p>
+        <p>You can object to direct marketing at any time by replying to a marketing email with "unsubscribe" or contacting us at <a href="mailto:rmitchell@caledoniacreatives.com">rmitchell@caledoniacreatives.com</a>.</p>
+        <p>We will stop using your personal information for direct marketing following an objection.</p>
+        <p>We may retain a minimal record of your objection to ensure that you are not contacted again.</p>
+      </div>
+
+      <div class="legal-block">
+        <h2 class="legal-heading">7. How we store and share information</h2>
+        <p>We use the following service providers to support our business operations:</p>
+        <ul>
+          <li><strong>Google Sheets:</strong> to organise and maintain business prospect and contact information.</li>
+          <li><strong>Titan:</strong> to provide business email hosting and communications.</li>
+          <li><strong>Cloudflare:</strong> to support website delivery, security and infrastructure.</li>
+          <li><strong>Google Analytics 4 (GA4):</strong> may be used to understand website traffic and visitor interactions once implemented.</li>
+          <li><strong>Google Ads:</strong> may be used for advertising conversion measurement and campaign performance analysis once the relevant tracking technologies are implemented.</li>
+        </ul>
+        <p>We may also share personal information with professional advisers, accountants, legal advisers and other service providers where necessary for legitimate business or legal purposes.</p>
+        <p>We do not sell personal information to third parties.</p>
+        <p>Where we process personal information on behalf of an advertising client, the respective responsibilities of Caledonia Creatives LTD and the client will be governed by appropriate contractual and data protection arrangements.</p>
+      </div>
+
+      <div class="legal-block">
+        <h2 class="legal-heading">8. International data transfers</h2>
+        <p>Some of our service providers may store or process personal information outside the United Kingdom.</p>
+        <p>Where personal information is transferred internationally, we will ensure that the transfer is permitted under applicable data protection law and that appropriate safeguards are in place where required.</p>
+      </div>
+
+      <div class="legal-block">
+        <h2 class="legal-heading">9. How long we retain personal information</h2>
+        <p>We retain personal information only for as long as reasonably necessary.</p>
+        <p><strong>Business prospect information</strong></p>
+        <p>We normally retain inactive prospect information for up to 12 months from collection or the last meaningful interaction, after which it will be reviewed and deleted if no longer required.</p>
+        <p><strong>Client information</strong></p>
+        <p>Information relating to active clients and contractual relationships may be retained for the duration of the relationship and for any additional period required for legal, accounting or regulatory purposes.</p>
+        <p><strong>Marketing objections</strong></p>
+        <p>Where someone objects to direct marketing, we may retain the minimum information necessary to ensure their details are not added to future marketing campaigns.</p>
+        <p><strong>Analytics information</strong></p>
+        <p>If Google Analytics 4 is introduced, analytics data retention settings will be configured and reviewed within the service. The applicable retention period may differ from our prospect and client record retention periods.</p>
+        <p>We periodically review our records and securely delete information that is no longer required.</p>
+      </div>
+
+      <div class="legal-block">
+        <h2 class="legal-heading">10. Cookies, analytics and advertising technologies</h2>
+        <p>Our website does not currently use Google Analytics, Google Ads conversion tracking, Meta Pixel or other analytics and advertising tracking technologies.</p>
+        <p>We may introduce Google Analytics 4 (GA4) to measure website traffic, understand visitor interactions and evaluate the effectiveness of our marketing.</p>
+        <p>We may also introduce Google Ads conversion tracking to measure actions taken by visitors following interactions with our advertising.</p>
+        <p>These technologies may use cookies and similar technologies to collect information such as:</p>
+        <ul>
+          <li>Website visits and page interactions.</li>
+          <li>Traffic sources and referral information.</li>
+          <li>Device and browser information.</li>
+          <li>Online identifiers.</li>
+          <li>Advertising interactions and conversion events.</li>
+        </ul>
+        <p>Google Analytics 4 may use first-party cookies, including cookies named <code>_ga</code> and <code>_ga_&lt;container-id&gt;</code>. If Google Analytics is linked to Google Ads, additional advertising-related cookies may be used.</p>
+        <p>Where required by law, we will obtain valid consent before activating non-essential analytics and advertising cookies or similar technologies.</p>
+        <p>We intend to use an appropriate consent management mechanism to allow visitors to accept or reject non-essential tracking and manage their preferences.</p>
+        <p>Where Google Consent Mode is implemented, it will communicate visitors' consent choices to relevant Google tags. Consent Mode does not replace the need for an appropriate consent mechanism.</p>
+        <p>Our website also uses Cloudflare infrastructure for website delivery and security. Depending on the security features enabled, Cloudflare may set strictly necessary cookies, such as <code>__cf_bm</code> or <code>cf_clearance</code>, to support bot detection and security verification.</p>
+        <p>We will update our cookie information and this policy if our use of cookies or tracking technologies changes.</p>
+      </div>
+
+      <div class="legal-block">
+        <h2 class="legal-heading">11. Your data protection rights</h2>
+        <p>Depending on the circumstances, you may have the right to:</p>
+        <ul>
+          <li>Request access to personal information we hold about you.</li>
+          <li>Request correction of inaccurate information.</li>
+          <li>Request erasure of personal information.</li>
+          <li>Request restriction of certain processing.</li>
+          <li>Object to processing based on legitimate interests.</li>
+          <li>Object to direct marketing at any time.</li>
+          <li>Request a copy of certain information in a portable format.</li>
+          <li>Withdraw consent where processing relies on consent.</li>
+        </ul>
+        <p>Your right to object to direct marketing is absolute.</p>
+        <p>To exercise your rights, contact <a href="mailto:rmitchell@caledoniacreatives.com">rmitchell@caledoniacreatives.com</a>.</p>
+        <p>You also have the right to complain to the Information Commissioner's Office: <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">ico.org.uk/make-a-complaint</a></p>
+      </div>
+
+      <div class="legal-block">
+        <h2 class="legal-heading">12. Security</h2>
+        <p>We take reasonable technical and organisational measures to protect personal information against unauthorised access, loss, misuse, alteration or disclosure.</p>
+        <p>Access to personal information is restricted to people who need it for legitimate business purposes.</p>
+      </div>
+
+      <div class="legal-block">
+        <h2 class="legal-heading">13. Changes to this policy</h2>
+        <p>We may update this privacy policy from time to time to reflect changes in our business, services, technology or legal obligations.</p>
+        <p>The latest version will be published on our website with its updated revision date.</p>
+      </div>
+
+      <div class="legal-block">
+        <h2 class="legal-heading">14. Contact</h2>
+        <p><strong>Caledonia Creatives LTD</strong></p>
+        <p>21 Greenstone Terrace<br />Dundee<br />Scotland<br />DD2 4TU</p>
+        <p>Company number: SC908800</p>
+        <p>Email: <a href="mailto:rmitchell@caledoniacreatives.com">rmitchell@caledoniacreatives.com</a></p>
+        <p>Website: <a href="https://caledoniacreatives.com/">caledoniacreatives.com</a></p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <a class="nav-link" href="#">Instagram</a>
+    <a class="nav-link footer-faq" href="/faq.html">FAQ</a>
+    <a class="nav-link" href="/privacy.html">Privacy</a>
+    <a class="nav-link" href="/contact.html">Contact</a>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

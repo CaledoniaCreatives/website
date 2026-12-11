@@ -15,9 +15,13 @@ export default defineConfig({
     target: "es2020",
     cssCodeSplit: false,
     // Multi-page: index (homepage), about, services, contact, work,
-    // faq, 404. Each is its own HTML entry sharing /src/main.js and
-    // /src/index.css. 404.html at the publish root is what Netlify
-    // serves for any unmatched path on the live site.
+    // faq, privacy, 404. Each is its own HTML entry sharing
+    // /src/main.js and /src/index.css. 404.html at the publish root
+    // is what Netlify serves for any unmatched path on the live site.
+    // IMPORTANT: a new top-level .html page must be added here, or
+    // vite build silently drops it from dist/ with no error/warning —
+    // confirmed the hard way when privacy.html built clean locally
+    // but never appeared in dist until added to this list.
     rollupOptions: {
       input: {
         main: resolve(__dirname, "index.html"),
@@ -26,6 +30,7 @@ export default defineConfig({
         contact: resolve(__dirname, "contact.html"),
         work: resolve(__dirname, "work.html"),
         faq: resolve(__dirname, "faq.html"),
+        privacy: resolve(__dirname, "privacy.html"),
         notFound: resolve(__dirname, "404.html"),
       },
     },
