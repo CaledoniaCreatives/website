@@ -169,14 +169,11 @@
       >
         <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY" />
         <input type="hidden" name="subject" value="New enquiry — Caledonia Creatives website" />
-        <!-- Submissions land in the inbox tied to access_key (Ryan's),
-             with Harley CC'd on every one via ccemail. Per Web3Forms'
-             own docs, ccemail only actually sends on their Pro plan
-             ($12-15/mo depending on billing) — on the free plan it's
-             silently ignored, not an error, so nothing breaks either
-             way, but confirm the account is on Pro before relying on
-             Harley actually receiving these. -->
-        <input type="hidden" name="ccemail" value="hreynolds@caledoniacreatives.com" />
+        <!-- Submissions land in the single inbox tied to access_key
+             (Ryan's). No CC — Ryan's call, since that needs Web3Forms'
+             paid Pro plan anyway. -->
+        <!-- access_key still needs to be swapped for the real one Ryan
+             gets from web3forms.com — form sends nowhere until then. -->
         <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
 
         <div class="form-row">
